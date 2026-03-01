@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "users": [
+    {
+      "id": "7523d7b9-5ec8-4e49-9fc4-226bcc4c4c83",
+      "username": "evrensel",
+      "usernameKey": "evrensel",
+      "passwordHash": "$2a$12$jECHeJWrmmSTNHnJwT2LR./TbbmyPmRP6W3n885k0FS2G7fzSznIi",
+      "role": "admin",
+      "createdAt": "2026-02-28T23:25:51.051Z",
+      "updatedAt": "2026-03-01T11:08:33.163Z",
+      "createdBy": "system",
+      "lastLoginAt": "2026-03-01T11:08:33.163Z"
+    }
+  ]
+}

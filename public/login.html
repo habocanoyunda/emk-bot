@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMK Admin - Giriş</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Sans:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  --accent: #ff8a00;
+  --accent-soft: rgba(255,138,0,0.18);
+  --accent-strong: rgba(255,138,0,0.42);
+  --secondary: #8f257f;
+  --secondary-soft: rgba(143,37,127,0.2);
+  --bg: #04060b;
+  --bg-2: #0a1222;
+  --bg-3: #111d35;
+  --card: rgba(10,16,30,0.7);
+  --card-strong: rgba(14,22,40,0.88);
+  --text: #f5f8ff;
+  --muted: #90a3c8;
+  --muted-2: #6f86b2;
+  --border: rgba(146,176,232,0.2);
+  --ok: #35d296;
+  --warn: #ffbb56;
+}
+
+html, body {
+  min-height: 100%;
+  font-family: 'Manrope', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 30px;
+  position: relative;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+body::before {
+  background:
+    radial-gradient(55rem 45rem at 12% 18%, rgba(255,138,0,0.14), transparent 75%),
+    radial-gradient(45rem 38rem at 82% 16%, rgba(143,37,127,0.22), transparent 72%),
+    radial-gradient(40rem 34rem at 70% 88%, rgba(103,176,255,0.12), transparent 74%),
+    linear-gradient(145deg, #05070f 0%, #0a1222 38%, #101a2f 100%);
+}
+
+body::after {
+  opacity: 0.2;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 74px 74px;
+  mask-image: radial-gradient(circle at center, black 24%, transparent 86%);
+}
+
+.ambient {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient.a {
+  width: 32rem;
+  height: 32rem;
+  left: -6rem;
+  top: 8%;
+  background: rgba(255,138,0,0.25);
+}
+
+.ambient.b {
+  width: 30rem;
+  height: 30rem;
+  right: -5rem;
+  bottom: -2rem;
+  background: rgba(143,37,127,0.3);
+}
+
+.auth-stage {
+  position: relative;
+  z-index: 2;
+  width: min(1100px, 100%);
+  display: grid;
+  grid-template-columns: minmax(280px, 1.05fr) minmax(320px, 0.95fr);
+  gap: 22px;
+}
+
+.showcase,
+.login-panel {
+  border-radius: 30px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.45),
+    0 0 0 1px rgba(255,255,255,0.03) inset;
+}
+
+.showcase {
+  padding: 34px 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.showcase::before {
+  content: '';
+  position: absolute;
+  inset: -30% -10% auto;
+  height: 60%;
+  background: radial-gradient(circle at center, rgba(255,138,0,0.14), transparent 70%);
+  pointer-events: none;
+}
+
+.showcase-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.brand-logo-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: linear-gradient(165deg, rgba(255,138,0,0.15), rgba(143,37,127,0.2));
+  border: 1px solid rgba(255,255,255,0.14);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+}
+
+.brand-logo {
+  width: 34px;
+  height: 44px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 10px rgba(255,138,0,0.35));
+}
+
+.brand-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.brand-title {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(20px, 3vw, 28px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.showcase-copy {
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--muted);
+  max-width: 48ch;
+  margin-bottom: 30px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.metric-card {
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(7,11,19,0.66);
+  padding: 14px 14px 12px;
+  min-height: 98px;
+}
+
+.metric-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin-bottom: 8px;
+}
+
+.metric-value {
+  font-family: 'Sora', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.metric-note {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.trust-list {
+  margin-top: 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #d9e3f8;
+}
+
+.trust-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 12px rgba(53,210,150,0.56);
+}
+
+.login-panel {
+  padding: 30px;
+  position: relative;
+  background: var(--card-strong);
+}
+
+.login-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,138,0,0.65), transparent);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: linear-gradient(165deg, rgba(255,138,0,0.12), rgba(143,37,127,0.2));
+  display: grid;
+  place-items: center;
+  box-shadow: 0 9px 22px rgba(0,0,0,0.35);
+}
+
+.logo img {
+  width: 24px;
+  height: 31px;
+  object-fit: contain;
+}
+
+.brand-name {
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 2.8px;
+  text-transform: uppercase;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,138,0,0.38);
+  background: rgba(255,138,0,0.1);
+  padding: 7px 11px;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #ffcf8e;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(255,138,0,0.55);
+  animation: badgePulse 1.8s ease-out infinite;
+}
+
+.hero-title {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(31px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  margin-bottom: 9px;
+}
+
+.hero-desc {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 19px;
+}
+
+.timeout-box,
+.error-box,
+.attempts-wrap {
+  display: none;
+  border-radius: 13px;
+  border: 1px solid;
+}
+
+.timeout-box {
+  border-color: rgba(255,187,86,0.34);
+  background: rgba(255,187,86,0.1);
+  color: #ffdca0;
+  padding: 10px 12px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.timeout-box.show { display: block; }
+
+.form-grid { display: grid; gap: 12px; }
+
+.field {
+  position: relative;
+  border-radius: 13px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(5,8,14,0.64);
+  transition: border-color 160ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.field:focus-within {
+  border-color: rgba(103,176,255,0.76);
+  box-shadow: 0 0 0 4px rgba(103,176,255,0.14);
+  transform: translateY(-1px);
+}
+
+.field-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 18px 44px 7px 14px;
+}
+
+.field-label {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: var(--muted-2);
+  pointer-events: none;
+  transition: transform 180ms ease, font-size 180ms ease, color 180ms ease;
+}
+
+.field-input:focus + .field-label,
+.field-input:not(:placeholder-shown) + .field-label {
+  top: 10px;
+  transform: none;
+  font-size: 9px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #b8caf0;
+}
+
+.toggle-pwd {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--muted-2);
+  cursor: pointer;
+}
+
+.toggle-pwd svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.submit-btn {
+  width: 100%;
+  border: none;
+  border-radius: 13px;
+  padding: 14px 16px;
+  background: linear-gradient(125deg, #ff8a00 0%, #ffb14a 40%, #d45aff 110%);
+  color: #1d1105;
+  font-size: 13px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 16px 32px rgba(255,138,0,0.3);
+  position: relative;
+  transition: transform 180ms ease, box-shadow 220ms ease, filter 180ms ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 22px 38px rgba(255,138,0,0.34);
+}
+
+.submit-btn:active { transform: translateY(0); }
+
+.submit-btn:disabled {
+  opacity: 0.85;
+  cursor: not-allowed;
+}
+
+.btn-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.spinner {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid rgba(15,10,2,0.35);
+  border-top-color: rgba(15,10,2,0.95);
+  opacity: 0;
+  animation: spin .8s linear infinite;
+}
+
+.submit-btn.loading .spinner { opacity: 1; }
+
+.error-box {
+  margin-top: 12px;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  border-color: rgba(255,93,93,0.35);
+  background: rgba(255,93,93,0.08);
+  color: #ffc0c0;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.error-box.show { display: flex; }
+
+.error-box svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  flex-shrink: 0;
+}
+
+.attempts-wrap {
+  margin-top: 12px;
+  border-color: rgba(255,255,255,0.11);
+  background: rgba(5,8,14,0.58);
+  padding: 10px 11px;
+}
+
+.attempts-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.attempts-count {
+  color: #dbe6ff;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.attempts-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+
+.attempts-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: var(--ok);
+}
+
+.security-note {
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.security-note svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--muted-2);
+  fill: none;
+  stroke-width: 1.7;
+}
+
+.reveal-1,
+.reveal-2,
+.reveal-3,
+.reveal-4 {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes badgePulse {
+  0% { box-shadow: 0 0 0 0 rgba(255,138,0,0.52); }
+  100% { box-shadow: 0 0 0 12px rgba(255,138,0,0); }
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-9px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(5px); }
+  100% { transform: translateX(0); }
+}
+
+@media (max-width: 960px) {
+  body { padding: 18px; }
+  .auth-stage { grid-template-columns: 1fr; max-width: 620px; }
+  .showcase { order: 2; }
+  .login-panel { order: 1; }
+}
+
+@media (max-width: 560px) {
+  .showcase,
+  .login-panel { padding: 20px 17px; border-radius: 22px; }
+  .metrics { grid-template-columns: 1fr; }
+  .hero-title { font-size: clamp(28px, 10vw, 36px); }
+}
+</style>
+</head>
+<body>
+<div class="ambient a" aria-hidden="true"></div>
+<div class="ambient b" aria-hidden="true"></div>
+
+<main class="auth-stage">
+  <section class="showcase reveal-1">
+    <div class="showcase-brand">
+      <div class="brand-logo-wrap" aria-hidden="true">
+        <img src="./evrensel-matematik.png" alt="" class="brand-logo">
+      </div>
+      <div>
+        <span class="brand-eyebrow">Evrensel Matematik</span>
+        <h1 class="brand-title">Komuta Merkezine Erişim</h1>
+      </div>
+    </div>
+
+    <p class="showcase-copy">Yüksek hızlı operasyon paneli, gerçek zamanlı model kontrolü, dosya yönetimi, sohbet akışı takibi ve kritik durdurma mekanizmasını tek bir profesyonel kokpitte toplar.</p>
+
+    <div class="metrics">
+      <article class="metric-card">
+        <div class="metric-label">Çalışma Süresi</div>
+        <div class="metric-value">99.98%</div>
+        <div class="metric-note">Canlı sistem sürekliliği</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">Operasyon</div>
+        <div class="metric-value">Gerçek Zamanlı</div>
+        <div class="metric-note">WS tabanlı durum paneli</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">Güvenlik</div>
+        <div class="metric-value">Katmanlı</div>
+        <div class="metric-note">Yetki tabanlı giriş akışı</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">Kontrol</div>
+        <div class="metric-value">Tam Yetki</div>
+        <div class="metric-note">Model + Prompt + Durdurma yetkisi</div>
+      </article>
+    </div>
+
+    <div class="trust-list">
+      <div class="trust-item"><span class="trust-dot"></span>Canlı token ve maliyet gözetimi</div>
+      <div class="trust-item"><span class="trust-dot"></span>Dashboard genelinde yüksek performanslı animasyon katmanı</div>
+      <div class="trust-item"><span class="trust-dot"></span>Mobil ve masaüstü uyumlu profesyonel arayüz</div>
+    </div>
+  </section>
+
+  <section class="login-panel reveal-2" id="glassCard">
+    <div class="brand reveal-1">
+      <div class="logo" aria-hidden="true">
+        <img src="./evrensel-matematik.png" alt="">
+      </div>
+      <span class="brand-name">EMK Admin</span>
+    </div>
+
+    <div class="reveal-2">
+      <div class="hero-badge">Güvenli Yönetici Geçidi</div>
+      <h2 class="hero-title">Yönetim Girişi</h2>
+      <p class="hero-desc">Yetkili kimlik bilgilerinle giriş yaparak bot durumunu, model seçimini ve canlı akışları yönet.</p>
+    </div>
+
+    <div class="timeout-box reveal-3" id="timeoutBox">Oturumunuz zaman aşımına uğradı. Lütfen tekrar giriş yapın.</div>
+
+    <form id="loginForm" class="reveal-3" autocomplete="off" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <input class="field-input" type="text" id="username" placeholder=" " autocomplete="off" spellcheck="false">
+          <label class="field-label" for="username">Kullanıcı Adı</label>
+        </div>
+
+        <div class="field">
+          <input class="field-input" type="password" id="password" placeholder=" " autocomplete="off">
+          <label class="field-label" for="password">Şifre</label>
+          <button type="button" class="toggle-pwd" id="togglePwd" aria-label="Şifreyi göster veya gizle">
+            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span class="btn-inner">
+            <span class="btn-label">Giriş Yap</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </span>
+        </button>
+      </div>
+    </form>
+
+    <div class="error-box reveal-4" id="errorBox" role="alert" aria-live="polite">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span id="errorText"></span>
+    </div>
+
+    <div class="attempts-wrap reveal-4" id="attemptsWrap">
+      <div class="attempts-row">
+        <span>Kalan Deneme</span>
+        <span class="attempts-count" id="attemptsLeft">-</span>
+      </div>
+      <div class="attempts-track">
+        <div class="attempts-fill" id="attemptsBar"></div>
+      </div>
+    </div>
+
+    <div class="security-note reveal-4">
+      <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      5 başarısız denemede 15 dakika bekleme uygulanır
+    </div>
+  </section>
+</main>
+
+<script>
+const MAX_ATTEMPTS = 5;
+let failCount = 0;
+
+if (new URLSearchParams(location.search).get('reason') === 'timeout') {
+  document.getElementById('timeoutBox').classList.add('show');
+}
+
+const submitBtn = document.getElementById('submitBtn');
+const errorBox = document.getElementById('errorBox');
+const glassCard = document.getElementById('glassCard');
+
+function setLoading(isLoading) {
+  submitBtn.classList.toggle('loading', isLoading);
+  submitBtn.disabled = isLoading;
+}
+
+function shakeCard() {
+  if (window.gsap) {
+    gsap.fromTo(glassCard, { x: 0 }, { x: -10, duration: 0.06, repeat: 5, yoyo: true, ease: 'power1.inOut', onComplete: () => gsap.set(glassCard, { x: 0 }) });
+    return;
+  }
+  glassCard.style.animation = 'none';
+  void glassCard.offsetHeight;
+  glassCard.style.animation = 'shake 0.45s ease';
+  setTimeout(() => { glassCard.style.animation = ''; }, 460);
+}
+
+document.getElementById('togglePwd').addEventListener('click', function() {
+  const p = document.getElementById('password');
+  p.type = p.type === 'password' ? 'text' : 'password';
+});
+
+document.getElementById('username').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') document.getElementById('password').focus();
+});
+
+function updateAttemptsUI() {
+  const remaining = MAX_ATTEMPTS - failCount;
+  const wrap = document.getElementById('attemptsWrap');
+  const leftEl = document.getElementById('attemptsLeft');
+  const bar = document.getElementById('attemptsBar');
+  const width = Math.max(0, remaining / MAX_ATTEMPTS * 100);
+
+  if (failCount > 0) {
+    wrap.style.display = 'block';
+    leftEl.textContent = remaining + ' / ' + MAX_ATTEMPTS;
+
+    if (window.gsap) gsap.to(bar, { width: width + '%', duration: 0.45, ease: 'power2.out' });
+    else bar.style.width = width + '%';
+
+    bar.style.background = remaining <= 2 ? '#ff6f6f' : remaining <= 3 ? 'var(--warn)' : 'var(--ok)';
+  }
+}
+
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  setLoading(true);
+  errorBox.classList.remove('show');
+
+  try {
+    const r = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({
+        username: document.getElementById('username').value.trim(),
+        password: document.getElementById('password').value
+      })
+    });
+
+    const d = await r.json();
+
+    if (d.success) {
+      submitBtn.querySelector('.btn-label').textContent = 'Giriş Başarılı';
+      submitBtn.style.background = 'linear-gradient(125deg, #1ca86c, #48e7a9)';
+      submitBtn.style.boxShadow = '0 14px 28px rgba(72,231,169,0.34)';
+      submitBtn.classList.remove('loading');
+
+      if (window.gsap) {
+        gsap.to('#glassCard', { scale: 1.01, duration: 0.2, yoyo: true, repeat: 1, ease: 'power2.out' });
+      }
+
+      setTimeout(() => { window.location.href = '/dashboard'; }, 660);
+      return;
+    }
+
+    failCount++;
+    updateAttemptsUI();
+    document.getElementById('errorText').textContent = d.error || 'Giriş başarısız.';
+    errorBox.classList.add('show');
+    shakeCard();
+    setLoading(false);
+  } catch {
+    document.getElementById('errorText').textContent = 'Sunucuya bağlanılamadı.';
+    errorBox.classList.add('show');
+    shakeCard();
+    setLoading(false);
+  }
+});
+
+(function runProAnimations() {
+  var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) {
+    document.body.classList.add('reduced-motion');
+  }
+
+  if (window.gsap) {
+    if (!prefersReducedMotion) {
+      gsap.to('.ambient.a', {
+        x: 70,
+        y: -36,
+        duration: 10,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+      });
+      gsap.to('.ambient.b', {
+        x: -80,
+        y: 34,
+        duration: 12,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+      });
+      gsap.to('.logo img, .brand-logo', {
+        rotation: 3,
+        transformOrigin: '50% 50%',
+        duration: 2.8,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+      });
+    }
+    gsap.to('.reveal-1, .reveal-2, .reveal-3, .reveal-4', {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      stagger: 0.08,
+      ease: 'power3.out'
+    });
+  } else {
+    document.querySelectorAll('.reveal-1,.reveal-2,.reveal-3,.reveal-4').forEach(function(el) {
+      el.style.opacity = 1;
+      el.style.transform = 'translateY(0)';
+    });
+  }
+
+  if (typeof window.anime === 'function' && !prefersReducedMotion) {
+    anime({
+      targets: '.metric-card, .trust-item',
+      opacity: [0, 1],
+      translateY: [18, 0],
+      delay: anime.stagger(80, { start: 160 }),
+      duration: 700,
+      easing: 'easeOutCubic'
+    });
+    anime({
+      targets: '.hero-badge',
+      scale: [0.95, 1],
+      opacity: [0, 1],
+      duration: 680,
+      easing: 'easeOutBack'
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{"id":"96f2cde6-8178-4c48-90b7-5cf62d0404dd","timestamp":"2026-02-28T23:37:50.707Z","actor":"evrensel","action":"USER_CREATE","target":"apiuser_21870085","details":{"role":"user"}}
+{"id":"c1bd74a9-e361-44ed-8b93-3d572ac6751a","timestamp":"2026-02-28T23:37:50.716Z","actor":"evrensel","action":"USER_DELETE","target":"apiuser_21870085","details":{"role":"user"}}
+{"id":"aac47199-a855-4607-bdb6-3ef247132e45","timestamp":"2026-02-28T23:37:50.719Z","actor":"evrensel","action":"USER_DELETE","target":"viewer_21870085","details":{"role":"user"}}
+{"id":"cbda0533-147e-4305-b2a5-6c4c624e0216","timestamp":"2026-02-28T23:38:48.838Z","actor":"evrensel","action":"USER_CREATE","target":"apiuser_21928211","details":{"role":"user"}}
+{"id":"5e667782-cdf6-451e-9de4-9526a0bda8ff","timestamp":"2026-02-28T23:38:48.847Z","actor":"evrensel","action":"USER_DELETE","target":"apiuser_21928211","details":{"role":"user"}}
+{"id":"db872bde-4186-49a0-9e32-9fc3fa0214b1","timestamp":"2026-02-28T23:38:48.850Z","actor":"evrensel","action":"USER_DELETE","target":"viewer_21928211","details":{"role":"user"}}
+{"id":"556b644a-94ad-4471-b5dc-827e0c90d595","timestamp":"2026-02-28T23:41:26.961Z","actor":"evrensel","action":"LOGIN_SUCCESS","target":"evrensel","details":{"role":"admin"}}
+{"id":"92d0113f-9e68-4fc1-b1c4-c32bec794351","timestamp":"2026-02-28T23:41:45.963Z","actor":"evrensel","action":"USER_CREATE","target":"ornek","details":{"role":"user"}}
+{"id":"f04dfb12-164d-4d97-bf7a-c5be4d2e378a","timestamp":"2026-02-28T23:41:48.944Z","actor":"evrensel","action":"USER_ROLE_CHANGE","target":"ornek","details":{"role":"admin"}}
+{"id":"6d06542c-f8c0-45fe-82c8-0f9578c51731","timestamp":"2026-02-28T23:41:50.801Z","actor":"evrensel","action":"USER_DELETE","target":"ornek","details":{"role":"admin"}}
+{"id":"9604242a-10bf-4613-956a-f76d228a5faf","timestamp":"2026-02-28T23:42:58.449Z","actor":"evrensel","action":"LOGIN_SUCCESS","target":"evrensel","details":{"role":"admin"}}
+{"id":"86fed71a-b2af-4e69-a1dd-6e3d8e7a9d69","timestamp":"2026-03-01T11:04:35.017Z","actor":"evrensel","action":"LOGIN_SUCCESS","target":"evrensel","details":{"role":"admin"}}
+{"id":"e16786f8-c581-457b-8e2b-5d8bbdcdf81b","timestamp":"2026-03-01T11:08:33.163Z","actor":"evrensel","action":"LOGIN_SUCCESS","target":"evrensel","details":{"role":"admin"}}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMK Admin — Giriş</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0d0d0d;color:#ddd;font-family:system-ui,-apple-system,sans-serif;font-size:14px;}
+body{display:flex;align-items:center;justify-content:center;}
+
+.card{width:100%;max-width:340px;background:#141414;border:1px solid #252525;padding:32px;margin:16px;}
+
+.brand{font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#555;margin-bottom:24px;}
+.brand b{color:#E53935;}
+
+h1{font-size:20px;font-weight:700;margin-bottom:4px;letter-spacing:-.02em;}
+.sub{font-size:12px;color:#666;margin-bottom:24px;}
+
+.field{margin-bottom:12px;}
+.field label{display:block;font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:#555;margin-bottom:6px;}
+.row{display:flex;gap:6px;}
+.field input{
+  flex:1;width:100%;background:#0d0d0d;border:1px solid #252525;
+  padding:10px 12px;color:#ddd;font-size:14px;font-family:inherit;outline:none;
+}
+.field input:focus{border-color:#E53935;}
+.field input::placeholder{color:#3a3a3a;}
+
+.show-btn{
+  background:#0d0d0d;border:1px solid #252525;color:#555;
+  padding:0 10px;cursor:pointer;font-size:11px;white-space:nowrap;
+}
+.show-btn:hover{color:#888;}
+
+.submit-btn{
+  width:100%;margin-top:8px;padding:11px;
+  background:#E53935;border:none;color:#fff;
+  font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;
+}
+.submit-btn:hover{background:#c62828;}
+.submit-btn:disabled{opacity:.55;cursor:not-allowed;}
+
+.msg{margin-top:10px;padding:8px 10px;font-size:12px;display:none;}
+.msg.show{display:block;}
+.msg.error{background:rgba(229,57,53,.08);border:1px solid rgba(229,57,53,.25);color:#ef9a9a;}
+.msg.warn{background:rgba(255,167,38,.06);border:1px solid rgba(255,167,38,.2);color:#ffb74d;}
+
+.attempts{margin-top:10px;font-size:11px;color:#555;display:none;}
+.attempts.show{display:flex;justify-content:space-between;}
+.attempts b{color:#ef9a9a;}
+
+.lock{margin-top:16px;font-size:10px;color:#3a3a3a;text-align:center;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand"><b>EMK</b> Admin</div>
+
+  <div class="msg warn" id="timeoutBox">Oturumunuz zaman aşımına uğradı.</div>
+
+  <h1>Giriş Yap</h1>
+  <div class="sub">Yetkili erişim gereklidir</div>
+
+  <form id="loginForm" autocomplete="off" novalidate>
+    <div class="field">
+      <label for="username">Kullanıcı Adı</label>
+      <input type="text" id="username" placeholder="admin" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="field">
+      <label for="password">Şifre</label>
+      <div class="row">
+        <input type="password" id="password" placeholder="••••••••••" autocomplete="off">
+        <button type="button" class="show-btn" id="togglePwd">Göster</button>
+      </div>
+    </div>
+    <button type="submit" class="submit-btn" id="submitBtn">Giriş Yap</button>
+  </form>
+
+  <div class="msg error" id="errorBox" role="alert" aria-live="polite">
+    <span id="errorText"></span>
+  </div>
+
+  <div class="attempts" id="attemptsWrap">
+    <span>Kalan deneme</span>
+    <b id="attemptsLeft"></b>
+  </div>
+
+  <div class="lock">5 başarısız denemede 15 dakika bekleme</div>
+</div>
+
+<script>
+const MAX_ATTEMPTS = 5;
+let failCount = 0;
+
+if (new URLSearchParams(location.search).get('reason') === 'timeout')
+  document.getElementById('timeoutBox').classList.add('show');
+
+document.getElementById('togglePwd').addEventListener('click', function() {
+  const p = document.getElementById('password');
+  const showing = p.type === 'text';
+  p.type = showing ? 'password' : 'text';
+  this.textContent = showing ? 'Göster' : 'Gizle';
+});
+
+document.getElementById('username').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') document.getElementById('password').focus();
+});
+
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const err = document.getElementById('errorBox');
+  btn.disabled = true;
+  btn.textContent = 'Giriş yapılıyor...';
+  err.classList.remove('show');
+  try {
+    const r = await fetch('/api/login', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      credentials: 'same-origin',
+      body: JSON.stringify({
+        username: document.getElementById('username').value.trim(),
+        password: document.getElementById('password').value
+      })
+    });
+    const d = await r.json();
+    if (d.success) {
+      btn.textContent = '✓ Giriş Yapıldı';
+      setTimeout(() => { window.location.href = '/dashboard'; }, 500);
+    } else {
+      failCount++;
+      const remaining = MAX_ATTEMPTS - failCount;
+      document.getElementById('errorText').textContent = d.error || 'Hatalı giriş.';
+      err.classList.add('show');
+      const wrap = document.getElementById('attemptsWrap');
+      wrap.classList.add('show');
+      document.getElementById('attemptsLeft').textContent = remaining + ' / ' + MAX_ATTEMPTS;
+      btn.disabled = false;
+      btn.textContent = 'Giriş Yap';
+    }
+  } catch {
+    document.getElementById('errorText').textContent = 'Sunucuya bağlanılamadı.';
+    err.classList.add('show');
+    btn.disabled = false;
+    btn.textContent = 'Giriş Yap';
+  }
+});
+</script>
+</body>
+</html>

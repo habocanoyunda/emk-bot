@@ -1,0 +1,6 @@
+2026/03/01-06:07:26.439 12c46 Reusing MANIFEST /home/doruk/Desktop/admin-panel/.wwebjs_auth/session/Default/Local Storage/leveldb/MANIFEST-000001
+2026/03/01-06:07:26.439 12c46 Recovering log #3
+2026/03/01-06:07:26.439 12c46 Reusing old log /home/doruk/Desktop/admin-panel/.wwebjs_auth/session/Default/Local Storage/leveldb/000003.log 
+2026/03/01-07:07:36.024 12c46 Level-0 table #5: started
+2026/03/01-07:07:36.034 12c46 Level-0 table #5: 26425 bytes OK
+2026/03/01-07:07:36.047 12c46 Delete type=0 #3
